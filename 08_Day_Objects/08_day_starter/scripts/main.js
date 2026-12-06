@@ -70,7 +70,7 @@ const users = {
      },
      Paul: {
        email: 'paul@paul.com',
-       skills: ['HTML', 'CSS', 'JavaScript', 'MongoDB', 'Express', 'React', 'Node'],
+       skills: ['HTML', 'CSS', 'JavaScript', 'MongoDB', 'Express', 'React', 'Node', 'MERN'],
        age: 20,
        isLoggedIn: false,
        points: 40
@@ -91,3 +91,35 @@ for (let user in users) {
 
 console.log(mostSkilledUser);
 console.log(mostSkills);
+
+//count logged in users
+
+let loggedInUsers = 0
+
+for(let user in users) {
+
+    if(users[user].isLoggedIn == true){
+        loggedInUsers++
+    }
+}
+console.log(loggedInUsers)
+
+//who is MERN stack developer
+
+let isMernDeveloper = []
+
+for(let user in users) {
+
+    if (users[user].skills.includes("MERN", 0)){
+        isMernDeveloper.push(user)
+    }
+}
+
+if(isMernDeveloper.length == 0) {
+
+    console.log("None of the users are MERN developers")
+}else{
+
+    console.log(isMernDeveloper + " is/are MERN developers")
+}
+
