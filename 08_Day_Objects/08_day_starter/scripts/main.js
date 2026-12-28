@@ -243,3 +243,57 @@ function signUp() {
 
 
 alert(signUp())
+
+
+//login function
+
+
+
+function logIn() {
+
+    const UNlogin = prompt("Please enter your username");
+
+    const user = accounts.find(account => account.username === UNlogin);
+
+    if (user) {
+
+        for (let i = 0; i < 3; i++) {
+
+            let attemptsRemaining = 2 - i;
+
+            let PWlogin = prompt("Please enter your password");
+
+            if (user.password === PWlogin) {
+
+                user.isLoggedIn = true;
+
+                alert("You have logged in");
+
+                return;
+
+            } else {
+
+                if (attemptsRemaining > 0) {
+                    alert(`Incorrect password. You have ${attemptsRemaining} attempts remaining`);
+                }
+
+            }
+
+        }
+
+        alert("Incorrect password entered too many times");
+
+    } else {
+
+        alert("Username not found");
+
+    }
+
+    const choice = prompt("Would you like to sign up? Enter 1 for yes, 2 to end");
+
+    if (choice == 1) {
+        signUp();
+    }
+
+}
+
